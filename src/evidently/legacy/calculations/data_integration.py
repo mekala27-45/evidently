@@ -44,7 +44,11 @@ def get_number_of_almost_duplicated_columns(dataset: pd.DataFrame, threshold: fl
                 if dataset[column_name_1].cat.categories.tolist() != dataset[column_name_2].cat.categories.tolist():
                     continue
 
-            score = dataset[column_name_1].eq(dataset[column_name_2]).sum() / all_rows
+            # missing values in the same rows are a match, like in get_number_of_duplicated_columns
+            column_1 = dataset[column_name_1]
+            column_2 = dataset[column_name_2]
+            matches = column_1.eq(column_2) | (column_1.isna() & column_2.isna())
+            score = matches.sum() / all_rows
 
             if score >= threshold:
                 result += 1

@@ -59,6 +59,26 @@ def test_get_number_of_all_pandas_missed_values(dataset: pd.DataFrame, expected_
             0.9,
             1,
         ),
+        (
+            pd.DataFrame(
+                {
+                    "feature1": [1.0, 2.0, np.nan, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0],
+                    "feature2": [1.0, 2.0, np.nan, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0],
+                }
+            ),
+            0.95,
+            1,
+        ),
+        (
+            pd.DataFrame(
+                {
+                    "feature1": [1.0, np.nan, 3.0],
+                    "feature2": [1.0, 2.0, np.nan],
+                }
+            ),
+            0.5,
+            0,
+        ),
     ),
 )
 def test_get_number_of_almost_duplicated_columns(
